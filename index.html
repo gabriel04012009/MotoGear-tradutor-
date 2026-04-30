@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoGear Store | Equipamentos para Motociclistas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root,[data-theme="light"]{--bg-primary:#ffffff;--bg-secondary:#f8f9fa;--bg-card:#ffffff;--bg-nav:rgba(255,255,255,0.97);--text-primary:#1a1a1a;--text-secondary:#555;--text-muted:#888;--border:#e5e5e5;--border-card:#eee;--shadow:0 2px 20px rgba(0,0,0,0.08);--shadow-hover:0 8px 40px rgba(0,0,0,0.14);--accent:#e63329;--accent-dark:#c0281f;--overlay:rgba(0,0,0,0.5);--input-bg:#f5f5f5;--input-border:#ddd;--filter-bg:#f0f0f0;--filter-active-bg:#1a1a1a;--filter-active-text:#fff;--modal-bg:#fff;}
+    [data-theme="dark"]{--bg-primary:#121212;--bg-secondary:#1e1e1e;--bg-card:#1e1e1e;--bg-nav:rgba(18,18,18,0.97);--text-primary:#f0f0f0;--text-secondary:#b0b0b0;--text-muted:#777;--border:#2e2e2e;--border-card:#2e2e2e;--shadow:0 2px 20px rgba(0,0,0,0.4);--shadow-hover:0 8px 40px rgba(0,0,0,0.6);--accent:#e63329;--accent-dark:#ff4a3f;--overlay:rgba(0,0,0,0.7);--input-bg:#2a2a2a;--input-border:#3a3a3a;--filter-bg:#2a2a2a;--filter-active-bg:#e63329;--filter-active-text:#fff;--modal-bg:#1e1e1e;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);transition:background .3s,color .3s;overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+    ul{list-style:none;}
+    .theme-toggle{position:relative;width:52px;height:28px;background:var(--filter-bg);border:2px solid var(--border);border-radius:50px;cursor:pointer;transition:background .3s,border-color .3s;flex-shrink:0;}
+    .theme-toggle:hover{border-color:var(--accent);}
+    .theme-toggle .toggle-thumb{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--accent);transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+    [data-theme="dark"] .theme-toggle .toggle-thumb{transform:translateX(24px);}
+    .toggle-icon-sun,.toggle-icon-moon{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none;transition:opacity .3s;}
+    .toggle-icon-sun{left:5px;opacity:1;}
+    .toggle-icon-moon{right:5px;opacity:0.4;}
+    [data-theme="dark"] .toggle-icon-sun{opacity:0.4;}
+    [data-theme="dark"] .toggle-icon-moon{opacity:1;}
+    .translator-wrap{position:relative;display:flex;align-items:center;flex-shrink:0;}
+    .translator-btn{display:flex;align-items:center;gap:6px;background:var(--filter-bg);border:2px solid var(--border);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:0.8rem;font-weight:600;color:var(--text-secondary);transition:border-color .2s,color .2s;white-space:nowrap;}
+    .translator-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .lang-arrow{font-size:0.6rem;opacity:0.6;transition:transform .2s;display:inline-block;}
+    .translator-wrap.open .lang-arrow{transform:rotate(180deg);}
+    .translator-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--modal-bg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-hover);padding:0.5rem;min-width:170px;z-index:3000;}
+    .translator-wrap.open .translator-dropdown{display:block;}
+    .lang-option{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:0.85rem;color:var(--text-secondary);border:none;background:none;width:100%;text-align:left;transition:background .15s,color .15s;}
+    .lang-option:hover{background:var(--filter-bg);color:var(--text-primary);}
+    .lang-option.active{background:var(--accent);color:#fff;font-weight:600;}
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--bg-nav);border-bottom:1px solid var(--border);padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(10px);transition:background .3s,border-color .3s;}
+    .nav-logo{display:flex;align-items:center;gap:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.4rem;color:var(--text-primary);}
+    .nav-logo small{display:block;font-size:0.65rem;font-weight:400;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;}
+    .nav-links{display:flex;gap:2rem;}
+    .nav-links a{font-size:0.9rem;font-weight:500;color:var(--text-secondary);transition:color .2s;}
+    .nav-links a:hover{color:var(--accent);}
+    .nav-actions{display:flex;align-items:center;gap:0.75rem;}
+    .btn-search{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--text-secondary);padding:6px;transition:color .2s;}
+    .btn-search:hover{color:var(--accent);}
+    .btn-cart{display:flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:0.85rem;font-weight:600;transition:background .2s,transform .1s;}
+    .btn-cart:hover{background:var(--accent-dark);transform:translateY(-1px);}
+    .cart-count{background:#fff;color:var(--accent);border-radius:50%;width:18px;height:18px;font-size:0.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+    .nav-mobile-menu{display:none;}
+    .mobile-nav{display:none;position:fixed;top:68px;left:0;right:0;background:var(--bg-nav);border-bottom:1px solid var(--border);padding:1rem 2rem;flex-direction:column;gap:1rem;z-index:999;}
+    .mobile-nav.open{display:flex;}
+    .mobile-nav a{font-weight:500;color:var(--text-secondary);padding:0.5rem 0;border-bottom:1px solid var(--border);}
+    .hero{min-height:100vh;background:#111;display:flex;align-items:center;padding:100px 2rem 4rem;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(230,51,41,0.15) 0%,transparent 60%);pointer-events:none;}
+    .hero-content{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);color:#ccc;font-size:0.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:50px;margin-bottom:1.5rem;}
+    .hero-title{font-family:'Rajdhani',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:1.2rem;}
+    .hero-title span{color:var(--accent);}
+    .hero-desc{color:#aaa;font-size:1rem;line-height:1.7;margin-bottom:2rem;}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+    .btn-primary{background:var(--accent);color:#fff;padding:14px 28px;border-radius:8px;font-weight:600;font-size:0.9rem;border:none;cursor:pointer;transition:background .2s,transform .1s;display:inline-block;}
+    .btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px);}
+    .btn-outline{background:transparent;color:#fff;padding:14px 28px;border-radius:8px;font-weight:600;font-size:0.9rem;border:2px solid rgba(255,255,255,0.3);cursor:pointer;transition:border-color .2s,background .2s,transform .1s;display:inline-block;}
+    .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.07);transform:translateY(-2px);}
+    .hero-stats{display:flex;gap:2rem;flex-wrap:wrap;}
+    .stat{text-align:center;}
+    .stat-num{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;}
+    .stat-label{font-size:0.75rem;color:#777;text-transform:uppercase;letter-spacing:1px;}
+    .hero-img-wrap{position:relative;display:flex;justify-content:center;}
+    .hero-img-wrap img{width:100%;max-width:500px;border-radius:16px;object-fit:cover;aspect-ratio:4/5;filter:drop-shadow(0 20px 60px rgba(0,0,0,0.5));}
+    .hero-badge-float{position:absolute;bottom:24px;left:-20px;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;box-shadow:0 8px 24px rgba(230,51,41,0.4);}
+    .hero-badge-float2{position:absolute;top:24px;right:-10px;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:10px 16px;border-radius:10px;font-size:0.75rem;font-weight:600;}
+    .features{background:var(--bg-secondary);padding:3rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .3s;}
+    .features-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;}
+    .feature{display:flex;align-items:flex-start;gap:1rem;}
+    .feature-icon{font-size:1.8rem;flex-shrink:0;}
+    .feature h4{font-size:0.95rem;font-weight:600;color:var(--text-primary);margin-bottom:4px;}
+    .feature p{font-size:0.82rem;color:var(--text-secondary);line-height:1.5;}
+    section{padding:5rem 2rem;}
+    .section-label{font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;}
+    .section-title{font-family:'Rajdhani',sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--text-primary);margin-bottom:0.75rem;}
+    .section-desc{color:var(--text-secondary);font-size:0.95rem;max-width:520px;line-height:1.7;}
+    .section-header{margin-bottom:3rem;}
+    .categories{background:var(--bg-primary);transition:background .3s;}
+    .categories-inner{max-width:1200px;margin:0 auto;}
+    .categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+    .category-card{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:3/4;transition:transform .3s;}
+    .category-card:hover{transform:translateY(-6px);}
+    .category-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+    .category-card:hover img{transform:scale(1.06);}
+    .category-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.75) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;}
+    .category-overlay h3{color:#fff;font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;}
+    .category-overlay span{color:rgba(255,255,255,0.7);font-size:0.8rem;}
+    .products{background:var(--bg-secondary);transition:background .3s;}
+    .products-inner{max-width:1200px;margin:0 auto;}
+    .filters{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+    .filter-btn{padding:8px 20px;border-radius:50px;border:1.5px solid var(--border);background:var(--filter-bg);color:var(--text-secondary);font-size:0.85rem;font-weight:500;cursor:pointer;transition:all .2s;}
+    .filter-btn:hover,.filter-btn.active{background:var(--filter-active-bg);color:var(--filter-active-text);border-color:var(--filter-active-bg);}
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+    .product-card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s,background .3s;}
+    .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+    .product-img-wrap{position:relative;aspect-ratio:1;overflow:hidden;}
+    .product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+    .product-card:hover .product-img-wrap img{transform:scale(1.06);}
+    .product-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:6px;font-size:0.72rem;font-weight:700;text-transform:uppercase;}
+    .badge-new{background:#22c55e;color:#fff;}
+    .badge-sale{background:var(--accent);color:#fff;}
+    .badge-hot{background:#f97316;color:#fff;}
+    .product-info{padding:1.2rem;}
+    .product-category{font-size:0.72rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+    .product-name{font-weight:600;font-size:0.95rem;color:var(--text-primary);margin-bottom:6px;}
+    .product-rating{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+    .stars{color:#f59e0b;font-size:0.8rem;}
+    .rating-count{font-size:0.75rem;color:var(--text-muted);}
+    .product-price{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;}
+    .price-current{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--text-primary);}
+    .price-old{font-size:0.85rem;color:var(--text-muted);text-decoration:line-through;}
+    .price-discount{font-size:0.75rem;font-weight:700;color:#22c55e;background:rgba(34,197,94,0.1);padding:2px 6px;border-radius:4px;}
+    .btn-add-cart{width:100%;background:var(--text-primary);color:var(--bg-primary);border:none;border-radius:8px;padding:10px;font-size:0.85rem;font-weight:600;cursor:pointer;transition:background .2s,transform .1s;}
+    .btn-add-cart:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+    .flash-sale{background:#1a1a1a;color:#fff;padding:3.5rem 2rem;text-align:center;}
+    [data-theme="dark"] .flash-sale{background:#0a0a0a;}
+    .flash-sale h2{font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;margin-bottom:0.5rem;}
+    .flash-sale p{color:#aaa;margin-bottom:2rem;}
+    .timer{display:flex;justify-content:center;gap:1.5rem;margin-bottom:2rem;}
+    .timer-block{text-align:center;}
+    .timer-num{font-family:'Rajdhani',sans-serif;font-size:2.8rem;font-weight:700;background:var(--accent);color:#fff;width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:12px;margin-bottom:6px;}
+    .timer-label{font-size:0.72rem;color:#888;text-transform:uppercase;letter-spacing:1px;}
+    .testimonials{background:var(--bg-primary);transition:background .3s;}
+    .testimonials-inner{max-width:1200px;margin:0 auto;}
+    .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+    .testimonial-card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:16px;padding:2rem;transition:background .3s,box-shadow .3s;}
+    .testimonial-card:hover{box-shadow:var(--shadow-hover);}
+    .stars-full{color:#f59e0b;font-size:1rem;margin-bottom:1rem;}
+    .testimonial-text{color:var(--text-secondary);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;font-style:italic;}
+    .testimonial-author{display:flex;align-items:center;gap:0.75rem;}
+    .author-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;}
+    .author-name{font-weight:600;font-size:0.9rem;color:var(--text-primary);}
+    .author-role{font-size:0.78rem;color:var(--text-muted);}
+    .newsletter{background:var(--bg-secondary);text-align:center;padding:4rem 2rem;transition:background .3s;}
+    .newsletter h2{font-family:'Rajdhani',sans-serif;font-size:1.9rem;font-weight:700;color:var(--text-primary);margin-bottom:0.75rem;}
+    .newsletter p{color:var(--text-secondary);font-size:0.9rem;margin-bottom:2rem;}
+    .newsletter-form{display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;max-width:480px;margin:0 auto;}
+    .newsletter-form input{flex:1;min-width:220px;padding:12px 18px;border-radius:8px;border:1.5px solid var(--input-border);background:var(--input-bg);color:var(--text-primary);font-size:0.9rem;outline:none;transition:border-color .2s,background .3s;}
+    .newsletter-form input:focus{border-color:var(--accent);}
+    .newsletter-form input::placeholder{color:var(--text-muted);}
+    footer{background:#1a1a1a;color:#ccc;padding:4rem 2rem 2rem;transition:background .3s;}
+    [data-theme="dark"] footer{background:#0a0a0a;}
+    .footer-inner{max-width:1200px;margin:0 auto;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+    .footer-brand .nav-logo{color:#fff;margin-bottom:1rem;}
+    .footer-brand p{font-size:0.85rem;color:#777;line-height:1.7;margin-bottom:1.5rem;}
+    .social-links{display:flex;gap:0.75rem;}
+    .social-links a{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:background .2s;}
+    .social-links a:hover{background:var(--accent);}
+    .footer-col h4{font-weight:700;font-size:0.9rem;color:#fff;margin-bottom:1.2rem;text-transform:uppercase;letter-spacing:1px;}
+    .footer-col ul{display:flex;flex-direction:column;gap:0.6rem;}
+    .footer-col ul li a{font-size:0.85rem;color:#777;transition:color .2s;}
+    .footer-col ul li a:hover{color:#fff;}
+    .footer-bottom{border-top:1px solid #2a2a2a;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+    .footer-bottom p{font-size:0.8rem;color:#555;}
+    .payment-icons{display:flex;gap:0.5rem;}
+    .payment-icon{background:rgba(255,255,255,0.08);color:#bbb;padding:4px 10px;border-radius:5px;font-size:0.72rem;font-weight:600;}
+    .cart-overlay{display:none;position:fixed;inset:0;background:var(--overlay);z-index:2000;justify-content:flex-end;}
+    .cart-overlay.open{display:flex;}
+    .cart-panel{background:var(--modal-bg);width:380px;max-width:100%;height:100%;padding:2rem;overflow-y:auto;display:flex;flex-direction:column;transition:background .3s;}
+    .cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+    .cart-header h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--text-primary);}
+    .btn-close-cart{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-secondary);}
+    .cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:var(--text-muted);text-align:center;}
+    .cart-empty .cart-icon{font-size:3rem;}
+    .cart-items{flex:1;display:flex;flex-direction:column;gap:1rem;}
+    .cart-item{display:flex;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+    .cart-item-img{width:70px;height:70px;border-radius:10px;object-fit:cover;}
+    .cart-item-info{flex:1;}
+    .cart-item-name{font-weight:600;font-size:0.9rem;color:var(--text-primary);margin-bottom:4px;}
+    .cart-item-price{color:var(--accent);font-weight:700;font-size:0.9rem;}
+    .cart-item-remove{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.8rem;margin-top:4px;}
+    .cart-footer{padding-top:1.5rem;border-top:1px solid var(--border);}
+    .cart-total{display:flex;justify-content:space-between;font-weight:700;font-size:1rem;color:var(--text-primary);margin-bottom:1rem;}
+    .btn-checkout{width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:14px;font-size:1rem;font-weight:700;cursor:pointer;margin-bottom:0.75rem;transition:background .2s;}
+    .btn-checkout:hover{background:var(--accent-dark);}
+    .btn-continue{width:100%;background:none;color:var(--text-secondary);border:1.5px solid var(--border);border-radius:10px;padding:12px;font-size:0.9rem;font-weight:500;cursor:pointer;transition:border-color .2s,color .2s;}
+    .btn-continue:hover{border-color:var(--text-primary);color:var(--text-primary);}
+    .product-overlay{display:none;position:fixed;inset:0;background:var(--overlay);z-index:2100;align-items:center;justify-content:center;padding:2rem;}
+    .product-overlay.open{display:flex;}
+    .product-modal{background:var(--modal-bg);border-radius:20px;max-width:680px;width:100%;padding:2.5rem;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2rem;transition:background .3s;}
+    .product-modal img{width:100%;border-radius:14px;object-fit:cover;aspect-ratio:1;}
+    .product-modal-info{display:flex;flex-direction:column;justify-content:center;}
+    .product-modal h2{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;color:var(--text-primary);margin-bottom:0.5rem;}
+    .size-label{font-size:0.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.75rem;}
+    .size-options{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+    .size-btn{padding:8px 16px;border-radius:8px;border:1.5px solid var(--border);background:var(--filter-bg);color:var(--text-secondary);font-size:0.85rem;cursor:pointer;transition:all .2s;}
+    .size-btn.active,.size-btn:hover{border-color:var(--accent);background:var(--accent);color:#fff;}
+    .btn-close-modal{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-secondary);}
+    .back-top{position:fixed;bottom:2rem;right:2rem;background:var(--accent);color:#fff;width:44px;height:44px;border-radius:50%;border:none;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;z-index:500;display:flex;align-items:center;justify-content:center;}
+    .back-top.visible{opacity:1;pointer-events:all;}
+    .back-top:hover{transform:scale(1.1);}
+    @media(max-width:1024px){.features-grid{grid-template-columns:repeat(2,1fr);}.products-grid{grid-template-columns:repeat(3,1fr);}.footer-top{grid-template-columns:1fr 1fr;}}
+    @media(max-width:768px){.nav-links{display:none;}.nav-mobile-menu{display:block;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-primary);}.hero-content{grid-template-columns:1fr;}.hero-img-wrap{display:none;}.categories-grid{grid-template-columns:repeat(2,1fr);}.products-grid{grid-template-columns:repeat(2,1fr);}.testimonials-grid{grid-template-columns:1fr;}.footer-top{grid-template-columns:1fr;gap:2rem;}.product-modal{grid-template-columns:1fr;}}
+    @media(max-width:480px){.products-grid{grid-template-columns:1fr;}.categories-grid{grid-template-columns:1fr;}.timer{gap:0.75rem;}.timer-num{width:58px;height:58px;font-size:2rem;}}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#inicio" class="nav-logo">
+      <span>🏍️</span>
+      <div>MotoGear<small>Ride with Style</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio"     data-i18n="nav_inicio">Início</a></li>
+      <li><a href="#categorias" data-i18n="nav_categorias">Categorias</a></li>
+      <li><a href="#produtos"   data-i18n="nav_produtos">Produtos</a></li>
+      <li><a href="#ofertas"    data-i18n="nav_ofertas">Ofertas</a></li>
+      <li><a href="#contato"    data-i18n="nav_contato">Contato</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-search">🔍</button>
+
+      <!-- TRADUTOR -->
+      <div class="translator-wrap" id="translatorWrap">
+        <button class="translator-btn" id="translatorBtn">
+          <span id="currentFlag">🇧🇷</span>
+          <span id="currentLangLabel">PT</span>
+          <span class="lang-arrow">▼</span>
+        </button>
+        <div class="translator-dropdown">
+          <button class="lang-option active" data-lang="pt"    data-label="PT">🇧🇷 Português</button>
+          <button class="lang-option"        data-lang="en"    data-label="EN">🇺🇸 English</button>
+          <button class="lang-option"        data-lang="es"    data-label="ES">🇪🇸 Español</button>
+          <button class="lang-option"        data-lang="fr"    data-label="FR">🇫🇷 Français</button>
+          <button class="lang-option"        data-lang="de"    data-label="DE">🇩🇪 Deutsch</button>
+          <button class="lang-option"        data-lang="it"    data-label="IT">🇮🇹 Italiano</button>
+          <button class="lang-option"        data-lang="ja"    data-label="JA">🇯🇵 日本語</button>
+          <button class="lang-option"        data-lang="zh-CN" data-label="ZH">🇨🇳 中文</button>
+        </div>
+      </div>
+
+      <!-- MODO ESCURO/CLARO -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar modo">
+        <span class="toggle-icon-sun">☀️</span>
+        <span class="toggle-icon-moon">🌙</span>
+        <span class="toggle-thumb"></span>
+      </button>
+
+      <button class="btn-cart" id="btnOpenCart">
+        🛒 <span data-i18n="nav_carrinho">Carrinho</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="nav-mobile-menu" id="mobileMenuBtn">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#inicio"     onclick="closeMobileNav()" data-i18n="nav_inicio">Início</a>
+    <a href="#categorias" onclick="closeMobileNav()" data-i18n="nav_categorias">Categorias</a>
+    <a href="#produtos"   onclick="closeMobileNav()" data-i18n="nav_produtos">Produtos</a>
+    <a href="#ofertas"    onclick="closeMobileNav()" data-i18n="nav_ofertas">Ofertas</a>
+    <a href="#contato"    onclick="closeMobileNav()" data-i18n="nav_contato">Contato</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge" data-i18n="hero_badge">🔥 Nova Coleção 2026</div>
+        <h1 class="hero-title" data-i18n="hero_titulo">Equipe-se para Dominar a Estrada</h1>
+        <p class="hero-desc" data-i18n="hero_desc">Roupas e equipamentos premium para motociclistas que levam a segurança e o estilo a sério. Proteção CE certificada, materiais de alta performance e design que impressiona.</p>
+        <div class="hero-btns">
+          <a href="#produtos" class="btn-primary" data-i18n="hero_btn1">Ver Coleção</a>
+          <a href="#ofertas"  class="btn-outline" data-i18n="hero_btn2">Ver Ofertas</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num" data-i18n="stat1">+5.000</div><div class="stat-label" data-i18n="stat1l">Clientes</div></div>
+          <div class="stat"><div class="stat-num" data-i18n="stat2">+200</div><div class="stat-label" data-i18n="stat2l">Produtos</div></div>
+          <div class="stat"><div class="stat-num" data-i18n="stat3">4.9★</div><div class="stat-label" data-i18n="stat3l">Avaliação</div></div>
+          <div class="stat"><div class="stat-num" data-i18n="stat4">10 Anos</div><div class="stat-label" data-i18n="stat4l">No Mercado</div></div>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="https://gabriel04012009.github.io/empreendorismo/images/jaqueta3.jpg" alt="Jaqueta Premium" onerror="this.style.display='none'" />
+        <div class="hero-badge-float" data-i18n="hero_badge_float">Proteção CE Nível 2</div>
+        <div class="hero-badge-float2" data-i18n="hero_badge_float2">🚚 Frete Grátis</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="features-grid">
+      <div class="feature"><div class="feature-icon">🛡️</div><div><h4 data-i18n="f1t">Proteção Certificada</h4><p data-i18n="f1d">Todos os produtos com certificação CE e homologação nacional.</p></div></div>
+      <div class="feature"><div class="feature-icon">🚚</div><div><h4 data-i18n="f2t">Entrega Rápida</h4><p data-i18n="f2d">Frete grátis para todo o Brasil em compras acima de R$299.</p></div></div>
+      <div class="feature"><div class="feature-icon">🔄</div><div><h4 data-i18n="f3t">Troca Fácil</h4><p data-i18n="f3d">30 dias para troca ou devolução sem burocracia.</p></div></div>
+      <div class="feature"><div class="feature-icon">💳</div><div><h4 data-i18n="f4t">Parcelamento</h4><p data-i18n="f4d">Parcele em até 12x sem juros. Pix e boleto disponíveis.</p></div></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categorias">
+    <div class="categories-inner">
+      <div class="section-header">
+        <div class="section-label" data-i18n="cat_label">Explore</div>
+        <h2 class="section-title" data-i18n="cat_titulo">Categorias</h2>
+        <p class="section-desc" data-i18n="cat_desc">Encontre tudo que você precisa para sua próxima aventura sobre duas rodas.</p>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card" onclick="filterProducts('Jaquetas')">
+          <img src="https://gabriel04012009.github.io/empreendorismo/images/jaqueta2.webp" alt="Jaquetas" onerror="this.src='https://placehold.co/400x533/222/fff?text=Jaquetas'"/>
+          <div class="category-overlay"><h3 data-i18n="cat1">Jaquetas</h3><span data-i18n="cat1n">4 produtos</span></div>
+        </div>
+        <div class="category-card" onclick="filterProducts('Capacetes')">
+          <img src="https://gabriel04012009.github.io/empreendorismo/images/capacete2.jpg" alt="Capacetes" onerror="this.src='https://placehold.co/400x533/222/fff?text=Capacetes'"/>
+          <div class="category-overlay"><h3 data-i18n="cat2">Capacetes</h3><span data-i18n="cat2n">2 produtos</span></div>
+        </div>
+        <div class="category-card" onclick="filterProducts('Luvas')">
+          <img src="https://gabriel04012009.github.io/empreendorismo/images/luva1.jpg" alt="Luvas" onerror="this.src='https://placehold.co/400x533/222/fff?text=Luvas'"/>
+          <div class="category-overlay"><h3 data-i18n="cat3">Luvas</h3><span data-i18n="cat3n">2 produtos</span></div>
+        </div>
+        <div class="category-card" onclick="filterProducts('Calças')">
+          <img src="https://gabriel04012009.github.io/empreendorismo/images/calca2.jpg" alt="Calças" onerror="this.src='https://placehold.co/400x533/222/fff?text=Cal%C3%A7as'"/>
+          <div class="category-overlay"><h3 data-i18n="cat4">Calças &amp; Botas</h3><span data-i18n="cat4n">4 produtos</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="produtos">
+    <div class="products-inner">
+      <div class="section-header">
+        <div class="section-label" data-i18n="prod_label">Catálogo</div>
+        <h2 class="section-title" data-i18n="prod_titulo">Nossos Produtos</h2>
+        <p class="section-desc" data-i18n="prod_desc">Equipamentos selecionados com os melhores materiais e proteções do mercado.</p>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-i18n="filter_todos" onclick="filterProducts('Todos')">Todos</button>
+        <button class="filter-btn" data-i18n="filter_jaquetas" onclick="filterProducts('Jaquetas')">Jaquetas</button>
+        <button class="filter-btn" data-i18n="filter_capacetes" onclick="filterProducts('Capacetes')">Capacetes</button>
+        <button class="filter-btn" data-i18n="filter_luvas" onclick="filterProducts('Luvas')">Luvas</button>
+        <button class="filter-btn" data-i18n="filter_calcas" onclick="filterProducts('Calças')">Calças</button>
+        <button class="filter-btn" data-i18n="filter_botas" onclick="filterProducts('Botas')">Botas</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- FLASH SALE -->
+  <section class="flash-sale" id="ofertas">
+    <h2 data-i18n="sale_titulo">🔥 Oferta Relâmpago</h2>
+    <p data-i18n="sale_desc">Até 30% OFF em jaquetas e capacetes selecionados. Corra, é por tempo limitado!</p>
+    <div class="timer">
+      <div class="timer-block"><div class="timer-num" id="timerH">23</div><div class="timer-label" data-i18n="timer_h">Horas</div></div>
+      <div class="timer-block"><div class="timer-num" id="timerM">59</div><div class="timer-label" data-i18n="timer_m">Minutos</div></div>
+      <div class="timer-block"><div class="timer-num" id="timerS">59</div><div class="timer-label" data-i18n="timer_s">Segundos</div></div>
+    </div>
+    <a href="#produtos" class="btn-primary" data-i18n="sale_btn">Aproveitar Agora</a>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="testimonials-inner">
+      <div class="section-header">
+        <div class="section-label" data-i18n="test_label">Depoimentos</div>
+        <h2 class="section-title" data-i18n="test_titulo">O que Dizem Nossos Clientes</h2>
+        <p class="section-desc" data-i18n="test_desc">Mais de 5.000 motociclistas satisfeitos em todo o Brasil.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars-full">★★★★★</div>
+          <p class="testimonial-text" data-i18n="test1">"A jaqueta Night Rider é incrível! Couro de altíssima qualidade, proteções CE e acabamento impecável. Já rodei mais de 10.000 km com ela e está como nova!"</p>
+          <div class="testimonial-author"><div class="author-avatar">R</div><div><div class="author-name" data-i18n="test1n">Ricardo Mendes</div><div class="author-role" data-i18n="test1r">Motociclista há 15 anos — SP</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars-full">★★★★★</div>
+          <p class="testimonial-text" data-i18n="test2">"Comprei o capacete Full Face Speed e fiquei impressionada. Entrega super rápida, embalagem caprichada e o produto superou todas as expectativas!"</p>
+          <div class="testimonial-author"><div class="author-avatar">A</div><div><div class="author-name" data-i18n="test2n">Amanda Costa</div><div class="author-role" data-i18n="test2r">Motociclista — BH, MG</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars-full">★★★★★</div>
+          <p class="testimonial-text" data-i18n="test3">"As luvas X11 Epic Pro são as melhores que já usei. Grip perfeito, proteção excelente e ainda funcionam com touchscreen. Atendimento nota 10!"</p>
+          <div class="testimonial-author"><div class="author-avatar">F</div><div><div class="author-name" data-i18n="test3n">Felipe Rodrigues</div><div class="author-role" data-i18n="test3r">Piloto amador — Curitiba, PR</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="contato">
+    <h2 data-i18n="news_titulo">Fique por Dentro das Novidades</h2>
+    <p data-i18n="news_desc">Cadastre-se e receba em primeira mão promoções exclusivas, lançamentos e dicas.</p>
+    <div class="newsletter-form">
+      <input type="email" data-i18n="news_placeholder" placeholder="Seu melhor e-mail..." />
+      <button class="btn-primary" data-i18n="news_btn" type="button">Quero Receber</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo"><span>🏍️</span><div>MotoGear<small>Ride with Style</small></div></div>
+          <p data-i18n="foot_desc">Especialistas em equipamentos para motociclistas. Qualidade, segurança e estilo desde 2015.</p>
+          <div class="social-links">
+            <a href="#">📸</a><a href="#">👍</a><a href="#">▶️</a><a href="#">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="foot_cat">Categorias</h4>
+          <ul>
+            <li><a href="#produtos" data-i18n="cat1">Jaquetas</a></li>
+            <li><a href="#produtos" data-i18n="cat2">Capacetes</a></li>
+            <li><a href="#produtos" data-i18n="cat3">Luvas</a></li>
+            <li><a href="#produtos" data-i18n="filter_calcas">Calças</a></li>
+            <li><a href="#produtos" data-i18n="filter_botas">Botas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="foot_info">Informações</h4>
+          <ul>
+            <li><a href="#" data-i18n="foot_sobre">Sobre Nós</a></li>
+            <li><a href="#" data-i18n="foot_troca">Política de Troca</a></li>
+            <li><a href="#" data-i18n="foot_priv">Privacidade</a></li>
+            <li><a href="#" data-i18n="foot_termos">Termos de Uso</a></li>
+            <li><a href="#" data-i18n="foot_rastrear">Rastrear Pedido</a></li>
+            <li><a href="#" data-i18n="foot_blog">Blog Moto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="foot_atend">Atendimento</h4>
+          <ul>
+            <li><a href="#">📞 (11) 9 9999-9999</a></li>
+            <li><a href="#">✉️ contato@motogear.com.br</a></li>
+            <li><a href="#">📍 São Paulo, SP</a></li>
+            <li><a href="#">⏰ Seg–Sex: 9h–18h</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="foot_copy">© 2026 MotoGear Store. Todos os direitos reservados.</p>
+        <div class="payment-icons">
+          <span class="payment-icon">Visa</span><span class="payment-icon">Master</span>
+          <span class="payment-icon">Pix</span><span class="payment-icon">Boleto</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART MODAL -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3 data-i18n="cart_titulo">🛒 Meu Carrinho</h3>
+        <button class="btn-close-cart" id="btnCloseCart">✕</button>
+      </div>
+      <div id="cartBody">
+        <div class="cart-empty">
+          <div class="cart-icon">🛒</div>
+          <p data-i18n="cart_vazio">Seu carrinho está vazio.</p>
+          <a href="#produtos" class="btn-primary" onclick="closeCart()" data-i18n="cart_ver">Ver Produtos</a>
+        </div>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="cart-total"><span data-i18n="cart_total">Total:</span><span id="cartTotal">R$ 0,00</span></div>
+        <button class="btn-checkout" data-i18n="cart_finalizar">Finalizar Compra</button>
+        <button class="btn-continue" onclick="closeCart()" data-i18n="cart_continuar">← Continuar Comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="product-overlay" id="productOverlay">
+    <div class="product-modal">
+      <button class="btn-close-modal" id="btnCloseModal">✕</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="product-modal-info">
+        <div class="product-category" id="modalCategory"></div>
+        <h2 id="modalName"></h2>
+        <div class="product-price">
+          <span class="price-current" id="modalPrice"></span>
+          <span class="price-old" id="modalOldPrice"></span>
+        </div>
+        <div class="size-label" data-i18n="modal_tamanho">Selecione o Tamanho:</div>
+        <div class="size-options">
+          <button class="size-btn active">P</button>
+          <button class="size-btn">M</button>
+          <button class="size-btn">G</button>
+          <button class="size-btn">GG</button>
+          <button class="size-btn">XGG</button>
+        </div>
+        <button class="btn-add-cart" id="modalAddCart" data-i18n="modal_add">🛒 Adicionar ao Carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    /* ========== TRADUTOR ========== */
+    const translations = {
+      pt: {
+        nav_inicio:"Início",nav_categorias:"Categorias",nav_produtos:"Produtos",nav_ofertas:"Ofertas",nav_contato:"Contato",nav_carrinho:"Carrinho",
+        hero_badge:"🔥 Nova Coleção 2026",hero_titulo:"Equipe-se para Dominar a Estrada",
+        hero_desc:"Roupas e equipamentos premium para motociclistas que levam a segurança e o estilo a sério. Proteção CE certificada, materiais de alta performance e design que impressiona.",
+        hero_btn1:"Ver Coleção",hero_btn2:"Ver Ofertas",
+        stat1:"+5.000",stat1l:"Clientes",stat2:"+200",stat2l:"Produtos",stat3:"4.9★",stat3l:"Avaliação",stat4:"10 Anos",stat4l:"No Mercado",
+        hero_badge_float:"Proteção CE Nível 2",hero_badge_float2:"🚚 Frete Grátis",
+        f1t:"Proteção Certificada",f1d:"Todos os produtos com certificação CE e homologação nacional.",
+        f2t:"Entrega Rápida",f2d:"Frete grátis para todo o Brasil em compras acima de R$299.",
+        f3t:"Troca Fácil",f3d:"30 dias para troca ou devolução sem burocracia.",
+        f4t:"Parcelamento",f4d:"Parcele em até 12x sem juros. Pix e boleto disponíveis.",
+        cat_label:"Explore",cat_titulo:"Categorias",cat_desc:"Encontre tudo que você precisa para sua próxima aventura sobre duas rodas.",
+        cat1:"Jaquetas",cat1n:"4 produtos",cat2:"Capacetes",cat2n:"2 produtos",cat3:"Luvas",cat3n:"2 produtos",cat4:"Calças & Botas",cat4n:"4 produtos",
+        prod_label:"Catálogo",prod_titulo:"Nossos Produtos",prod_desc:"Equipamentos selecionados com os melhores materiais e proteções do mercado.",
+        filter_todos:"Todos",filter_jaquetas:"Jaquetas",filter_capacetes:"Capacetes",filter_luvas:"Luvas",filter_calcas:"Calças",filter_botas:"Botas",
+        badge_new:"Novo",badge_sale:"Oferta",badge_hot:"Hot",btn_cart:"🛒 Adicionar ao Carrinho",
+        sale_titulo:"🔥 Oferta Relâmpago",sale_desc:"Até 30% OFF em jaquetas e capacetes selecionados. Corra, é por tempo limitado!",sale_btn:"Aproveitar Agora",
+        timer_h:"Horas",timer_m:"Minutos",timer_s:"Segundos",
+        test_label:"Depoimentos",test_titulo:"O que Dizem Nossos Clientes",test_desc:"Mais de 5.000 motociclistas satisfeitos em todo o Brasil.",
+        test1:'"A jaqueta Night Rider é incrível! Couro de altíssima qualidade, proteções CE e acabamento impecável. Já rodei mais de 10.000 km com ela e está como nova!"',
+        test1n:"Ricardo Mendes",test1r:"Motociclista há 15 anos — SP",
+        test2:'"Comprei o capacete Full Face Speed e fiquei impressionada. Entrega super rápida, embalagem caprichada e o produto superou todas as expectativas!"',
+        test2n:"Amanda Costa",test2r:"Motociclista — BH, MG",
+        test3:'"As luvas X11 Epic Pro são as melhores que já usei. Grip perfeito, proteção excelente e ainda funcionam com touchscreen. Atendimento nota 10!"',
+        test3n:"Felipe Rodrigues",test3r:"Piloto amador — Curitiba, PR",
+        news_titulo:"Fique por Dentro das Novidades",news_desc:"Cadastre-se e receba em primeira mão promoções exclusivas, lançamentos e dicas.",
+        news_placeholder:"Seu melhor e-mail...",news_btn:"Quero Receber",
+        foot_desc:"Especialistas em equipamentos para motociclistas. Qualidade, segurança e estilo desde 2015.",
+        foot_cat:"Categorias",foot_info:"Informações",foot_atend:"Atendimento",foot_sobre:"Sobre Nós",foot_troca:"Política de Troca",foot_priv:"Privacidade",foot_termos:"Termos de Uso",foot_rastrear:"Rastrear Pedido",foot_blog:"Blog Moto",
+        foot_copy:"© 2026 MotoGear Store. Todos os direitos reservados.",
+        cart_titulo:"🛒 Meu Carrinho",cart_vazio:"Seu carrinho está vazio.",cart_ver:"Ver Produtos",cart_total:"Total:",cart_finalizar:"Finalizar Compra",cart_continuar:"← Continuar Comprando",
+        modal_tamanho:"Selecione o Tamanho:",modal_add:"🛒 Adicionar ao Carrinho",
+      },
+      en: {
+        nav_inicio:"Home",nav_categorias:"Categories",nav_produtos:"Products",nav_ofertas:"Offers",nav_contato:"Contact",nav_carrinho:"Cart",
+        hero_badge:"🔥 New Collection 2026",hero_titulo:"Gear Up to Dominate the Road",
+        hero_desc:"Premium clothing and equipment for motorcyclists who take safety and style seriously. CE certified protection, high-performance materials and impressive design.",
+        hero_btn1:"View Collection",hero_btn2:"View Offers",
+        stat1:"+5,000",stat1l:"Customers",stat2:"+200",stat2l:"Products",stat3:"4.9★",stat3l:"Rating",stat4:"10 Years",stat4l:"In Business",
+        hero_badge_float:"CE Level 2 Protection",hero_badge_float2:"🚚 Free Shipping",
+        f1t:"Certified Protection",f1d:"All products with CE certification and national approval.",
+        f2t:"Fast Delivery",f2d:"Free shipping across Brazil on orders over R$299.",
+        f3t:"Easy Returns",f3d:"30 days for exchange or return, no hassle.",
+        f4t:"Installments",f4d:"Pay in up to 12x interest-free. Pix and boleto available.",
+        cat_label:"Explore",cat_titulo:"Categories",cat_desc:"Find everything you need for your next adventure on two wheels.",
+        cat1:"Jackets",cat1n:"4 products",cat2:"Helmets",cat2n:"2 products",cat3:"Gloves",cat3n:"2 products",cat4:"Pants & Boots",cat4n:"4 products",
+        prod_label:"Catalog",prod_titulo:"Our Products",prod_desc:"Equipment selected with the best materials and protections on the market.",
+        filter_todos:"All",filter_jaquetas:"Jackets",filter_capacetes:"Helmets",filter_luvas:"Gloves",filter_calcas:"Pants",filter_botas:"Boots",
+        badge_new:"New",badge_sale:"Sale",badge_hot:"Hot",btn_cart:"🛒 Add to Cart",
+        sale_titulo:"🔥 Flash Sale",sale_desc:"Up to 30% OFF on selected jackets and helmets. Hurry, limited time only!",sale_btn:"Shop Now",
+        timer_h:"Hours",timer_m:"Minutes",timer_s:"Seconds",
+        test_label:"Testimonials",test_titulo:"What Our Customers Say",test_desc:"Over 5,000 satisfied motorcyclists across Brazil.",
+        test1:'"The Night Rider jacket is amazing! Top quality leather, CE protections and impeccable finish. I\'ve ridden over 10,000 km with it and it\'s like new!"',
+        test1n:"Ricardo Mendes",test1r:"Motorcyclist for 15 years — SP",
+        test2:'"I bought the Full Face Speed helmet and was impressed. Super fast delivery and the product exceeded all expectations!"',
+        test2n:"Amanda Costa",test2r:"Motorcyclist — BH, MG",
+        test3:'"The X11 Epic Pro gloves are the best I\'ve ever used. Perfect grip, excellent protection and touchscreen compatible. 10/10!"',
+        test3n:"Felipe Rodrigues",test3r:"Amateur rider — Curitiba, PR",
+        news_titulo:"Stay Up to Date",news_desc:"Sign up and be the first to know about exclusive deals, launches and tips.",
+        news_placeholder:"Your best email...",news_btn:"Subscribe",
+        foot_desc:"Specialists in equipment for motorcyclists. Quality, safety and style since 2015.",
+        foot_cat:"Categories",foot_info:"Information",foot_atend:"Support",foot_sobre:"About Us",foot_troca:"Return Policy",foot_priv:"Privacy",foot_termos:"Terms of Use",foot_rastrear:"Track Order",foot_blog:"Moto Blog",
+        foot_copy:"© 2026 MotoGear Store. All rights reserved.",
+        cart_titulo:"🛒 My Cart",cart_vazio:"Your cart is empty.",cart_ver:"View Products",cart_total:"Total:",cart_finalizar:"Checkout",cart_continuar:"← Continue Shopping",
+        modal_tamanho:"Select Size:",modal_add:"🛒 Add to Cart",
+      },
+      es: {
+        nav_inicio:"Inicio",nav_categorias:"Categorías",nav_produtos:"Productos",nav_ofertas:"Ofertas",nav_contato:"Contacto",nav_carrinho:"Carrito",
+        hero_badge:"🔥 Nueva Colección 2026",hero_titulo:"Equípate para Dominar la Carretera",
+        hero_desc:"Ropa y equipos premium para motociclistas que se toman en serio la seguridad y el estilo. Protección CE certificada, materiales de alto rendimiento y diseño impresionante.",
+        hero_btn1:"Ver Colección",hero_btn2:"Ver Ofertas",
+        stat1:"+5.000",stat1l:"Clientes",stat2:"+200",stat2l:"Productos",stat3:"4.9★",stat3l:"Valoración",stat4:"10 Años",stat4l:"En el Mercado",
+        hero_badge_float:"Protección CE Nivel 2",hero_badge_float2:"🚚 Envío Gratis",
+        f1t:"Protección Certificada",f1d:"Todos los productos con certificación CE y homologación nacional.",
+        f2t:"Entrega Rápida",f2d:"Envío gratis en toda Brasil en compras superiores a R$299.",
+        f3t:"Cambio Fácil",f3d:"30 días para cambio o devolución sin complicaciones.",
+        f4t:"Cuotas",f4d:"Paga hasta 12 cuotas sin interés. Pix y boleto disponibles.",
+        cat_label:"Explorar",cat_titulo:"Categorías",cat_desc:"Encuentra todo lo que necesitas para tu próxima aventura sobre dos ruedas.",
+        cat1:"Chaquetas",cat1n:"4 productos",cat2:"Cascos",cat2n:"2 productos",cat3:"Guantes",cat3n:"2 productos",cat4:"Pantalones & Botas",cat4n:"4 productos",
+        prod_label:"Catálogo",prod_titulo:"Nuestros Productos",prod_desc:"Equipos seleccionados con los mejores materiales y protecciones del mercado.",
+        filter_todos:"Todos",filter_jaquetas:"Chaquetas",filter_capacetes:"Cascos",filter_luvas:"Guantes",filter_calcas:"Pantalones",filter_botas:"Botas",
+        badge_new:"Nuevo",badge_sale:"Oferta",badge_hot:"Hot",btn_cart:"🛒 Añadir al Carrito",
+        sale_titulo:"🔥 Oferta Relámpago",sale_desc:"¡Hasta 30% OFF en chaquetas y cascos seleccionados. Tiempo limitado!",sale_btn:"Aprovechar Ahora",
+        timer_h:"Horas",timer_m:"Minutos",timer_s:"Segundos",
+        test_label:"Testimonios",test_titulo:"Lo que Dicen Nuestros Clientes",test_desc:"Más de 5.000 motociclistas satisfechos en todo Brasil.",
+        test1:'"¡La chaqueta Night Rider es increíble! Cuero de altísima calidad, protecciones CE y acabado impecable. ¡Más de 10.000 km y está como nueva!"',
+        test1n:"Ricardo Mendes",test1r:"Motociclista desde hace 15 años — SP",
+        test2:'"Compré el casco Full Face Speed y quedé impresionada. Entrega súper rápida y el producto superó todas las expectativas."',
+        test2n:"Amanda Costa",test2r:"Motociclista — BH, MG",
+        test3:'"Los guantes X11 Epic Pro son los mejores que he usado. Grip perfecto, excelente protección y funcionan con pantalla táctil."',
+        test3n:"Felipe Rodrigues",test3r:"Piloto aficionado — Curitiba, PR",
+        news_titulo:"Mantente al Día",news_desc:"Regístrate y recibe primero las promociones exclusivas, lanzamientos y consejos.",
+        news_placeholder:"Tu mejor correo...",news_btn:"Quiero Recibir",
+        foot_desc:"Especialistas en equipos para motociclistas. Calidad, seguridad y estilo desde 2015.",
+        foot_cat:"Categorías",foot_info:"Información",foot_atend:"Atención",foot_sobre:"Sobre Nosotros",foot_troca:"Política de Cambio",foot_priv:"Privacidad",foot_termos:"Términos de Uso",foot_rastrear:"Rastrear Pedido",foot_blog:"Blog Moto",
+        foot_copy:"© 2026 MotoGear Store. Todos los derechos reservados.",
+        cart_titulo:"🛒 Mi Carrito",cart_vazio:"Tu carrito está vacío.",cart_ver:"Ver Productos",cart_total:"Total:",cart_finalizar:"Finalizar Compra",cart_continuar:"← Seguir Comprando",
+        modal_tamanho:"Selecciona la Talla:",modal_add:"🛒 Añadir al Carrito",
+      },
+      fr: {
+        nav_inicio:"Accueil",nav_categorias:"Catégories",nav_produtos:"Produits",nav_ofertas:"Offres",nav_contato:"Contact",nav_carrinho:"Panier",
+        hero_badge:"🔥 Nouvelle Collection 2026",hero_titulo:"Équipez-vous pour Dominer la Route",
+        hero_desc:"Vêtements et équipements premium pour les motocyclistes qui prennent la sécurité et le style au sérieux. Protection CE certifiée.",
+        hero_btn1:"Voir la Collection",hero_btn2:"Voir les Offres",
+        stat1:"+5 000",stat1l:"Clients",stat2:"+200",stat2l:"Produits",stat3:"4.9★",stat3l:"Note",stat4:"10 Ans",stat4l:"Sur le Marché",
+        hero_badge_float:"Protection CE Niveau 2",hero_badge_float2:"🚚 Livraison Gratuite",
+        f1t:"Protection Certifiée",f1d:"Tous les produits avec certification CE.",
+        f2t:"Livraison Rapide",f2d:"Livraison gratuite pour les achats supérieurs à R$299.",
+        f3t:"Échange Facile",f3d:"30 jours pour échange ou retour sans tracas.",
+        f4t:"Paiement Échelonné",f4d:"Payez en jusqu'à 12 fois sans intérêts.",
+        cat_label:"Explorer",cat_titulo:"Catégories",cat_desc:"Trouvez tout ce dont vous avez besoin pour votre prochaine aventure.",
+        cat1:"Vestes",cat1n:"4 produits",cat2:"Casques",cat2n:"2 produits",cat3:"Gants",cat3n:"2 produits",cat4:"Pantalons & Bottes",cat4n:"4 produits",
+        prod_label:"Catalogue",prod_titulo:"Nos Produits",prod_desc:"Équipements sélectionnés avec les meilleurs matériaux du marché.",
+        filter_todos:"Tous",filter_jaquetas:"Vestes",filter_capacetes:"Casques",filter_luvas:"Gants",filter_calcas:"Pantalons",filter_botas:"Bottes",
+        badge_new:"Nouveau",badge_sale:"Promo",badge_hot:"Hot",btn_cart:"🛒 Ajouter au Panier",
+        sale_titulo:"🔥 Vente Flash",sale_desc:"Jusqu'à 30% de réduction sur les vestes et casques sélectionnés!",sale_btn:"Profiter Maintenant",
+        timer_h:"Heures",timer_m:"Minutes",timer_s:"Secondes",
+        test_label:"Témoignages",test_titulo:"Ce que Disent Nos Clients",test_desc:"Plus de 5 000 motocyclistes satisfaits.",
+        test1:'"La veste Night Rider est incroyable ! Cuir de haute qualité, protections CE et finition impeccable."',
+        test1n:"Ricardo Mendes",test1r:"Motocycliste depuis 15 ans — SP",
+        test2:'"J\'ai acheté le casque Full Face Speed et j\'ai été impressionnée. Livraison super rapide!"',
+        test2n:"Amanda Costa",test2r:"Motocycliste — BH, MG",
+        test3:'"Les gants X11 Epic Pro sont les meilleurs que j\'ai utilisés. Grip parfait et compatibles écran tactile!"',
+        test3n:"Felipe Rodrigues",test3r:"Pilote amateur — Curitiba, PR",
+        news_titulo:"Restez Informé",news_desc:"Inscrivez-vous et recevez en avant-première nos promotions exclusives.",
+        news_placeholder:"Votre meilleur email...",news_btn:"Je Veux Recevoir",
+        foot_desc:"Spécialistes en équipements pour motocyclistes depuis 2015.",
+        foot_cat:"Catégories",foot_info:"Informations",foot_atend:"Assistance",foot_sobre:"À Propos",foot_troca:"Politique de Retour",foot_priv:"Confidentialité",foot_termos:"Conditions d'Utilisation",foot_rastrear:"Suivre la Commande",foot_blog:"Blog Moto",
+        foot_copy:"© 2026 MotoGear Store. Tous droits réservés.",
+        cart_titulo:"🛒 Mon Panier",cart_vazio:"Votre panier est vide.",cart_ver:"Voir les Produits",cart_total:"Total :",cart_finalizar:"Passer la Commande",cart_continuar:"← Continuer les Achats",
+        modal_tamanho:"Sélectionnez la Taille :",modal_add:"🛒 Ajouter au Panier",
+      },
+      de: {
+        nav_inicio:"Startseite",nav_categorias:"Kategorien",nav_produtos:"Produkte",nav_ofertas:"Angebote",nav_contato:"Kontakt",nav_carrinho:"Warenkorb",
+        hero_badge:"🔥 Neue Kollektion 2026",hero_titulo:"Rüste dich aus, um die Straße zu beherrschen",
+        hero_desc:"Premium-Kleidung und Ausrüstung für Motorradfahrer, die Sicherheit und Stil ernst nehmen. CE-zertifizierter Schutz.",
+        hero_btn1:"Kollektion ansehen",hero_btn2:"Angebote ansehen",
+        stat1:"+5.000",stat1l:"Kunden",stat2:"+200",stat2l:"Produkte",stat3:"4.9★",stat3l:"Bewertung",stat4:"10 Jahre",stat4l:"Im Geschäft",
+        hero_badge_float:"CE-Schutz Stufe 2",hero_badge_float2:"🚚 Kostenloser Versand",
+        f1t:"Zertifizierter Schutz",f1d:"Alle Produkte mit CE-Zertifizierung.",
+        f2t:"Schnelle Lieferung",f2d:"Kostenloser Versand bei Bestellungen über R$299.",
+        f3t:"Einfacher Umtausch",f3d:"30 Tage für Umtausch oder Rückgabe.",
+        f4t:"Ratenzahlung",f4d:"Bis zu 12 Raten zinsfrei.",
+        cat_label:"Erkunden",cat_titulo:"Kategorien",cat_desc:"Finde alles, was du für dein nächstes Abenteuer brauchst.",
+        cat1:"Jacken",cat1n:"4 Produkte",cat2:"Helme",cat2n:"2 Produkte",cat3:"Handschuhe",cat3n:"2 Produkte",cat4:"Hosen & Stiefel",cat4n:"4 Produkte",
+        prod_label:"Katalog",prod_titulo:"Unsere Produkte",prod_desc:"Ausrüstung mit den besten Materialien und Schutzausrüstungen.",
+        filter_todos:"Alle",filter_jaquetas:"Jacken",filter_capacetes:"Helme",filter_luvas:"Handschuhe",filter_calcas:"Hosen",filter_botas:"Stiefel",
+        badge_new:"Neu",badge_sale:"Angebot",badge_hot:"Hot",btn_cart:"🛒 In den Warenkorb",
+        sale_titulo:"🔥 Blitzangebot",sale_desc:"Bis zu 30% Rabatt auf ausgewählte Jacken und Helme!",sale_btn:"Jetzt zugreifen",
+        timer_h:"Stunden",timer_m:"Minuten",timer_s:"Sekunden",
+        test_label:"Bewertungen",test_titulo:"Was unsere Kunden sagen",test_desc:"Über 5.000 zufriedene Motorradfahrer.",
+        test1:'"Die Night Rider Jacke ist unglaublich! Hochwertiges Leder und tadellose Verarbeitung."',
+        test1n:"Ricardo Mendes",test1r:"Motorradfahrer seit 15 Jahren — SP",
+        test2:'"Ich habe den Full Face Speed Helm gekauft und war beeindruckt. Superschnelle Lieferung!"',
+        test2n:"Amanda Costa",test2r:"Motorradfahrerin — BH, MG",
+        test3:'"Die X11 Epic Pro Handschuhe sind die besten, die ich je benutzt habe. Perfekter Grip!"',
+        test3n:"Felipe Rodrigues",test3r:"Hobbyfahrer — Curitiba, PR",
+        news_titulo:"Bleib auf dem Laufenden",news_desc:"Melde dich an und erhalte als Erster exklusive Angebote und Neuheiten.",
+        news_placeholder:"Deine beste E-Mail...",news_btn:"Jetzt anmelden",
+        foot_desc:"Spezialisten für Motorradausrüstung seit 2015.",
+        foot_cat:"Kategorien",foot_info:"Informationen",foot_atend:"Support",foot_sobre:"Über uns",foot_troca:"Rückgaberecht",foot_priv:"Datenschutz",foot_termos:"Nutzungsbedingungen",foot_rastrear:"Bestellung verfolgen",foot_blog:"Moto Blog",
+        foot_copy:"© 2026 MotoGear Store. Alle Rechte vorbehalten.",
+        cart_titulo:"🛒 Mein Warenkorb",cart_vazio:"Ihr Warenkorb ist leer.",cart_ver:"Produkte ansehen",cart_total:"Gesamt:",cart_finalizar:"Zur Kasse",cart_continuar:"← Weiter einkaufen",
+        modal_tamanho:"Größe auswählen:",modal_add:"🛒 In den Warenkorb",
+      },
+      it: {
+        nav_inicio:"Home",nav_categorias:"Categorie",nav_produtos:"Prodotti",nav_ofertas:"Offerte",nav_contato:"Contatti",nav_carrinho:"Carrello",
+        hero_badge:"🔥 Nuova Collezione 2026",hero_titulo:"Attrezzati per Dominare la Strada",
+        hero_desc:"Abbigliamento e attrezzature premium per motociclisti che prendono sul serio sicurezza e stile. Protezione CE certificata.",
+        hero_btn1:"Vedi Collezione",hero_btn2:"Vedi Offerte",
+        stat1:"+5.000",stat1l:"Clienti",stat2:"+200",stat2l:"Prodotti",stat3:"4.9★",stat3l:"Valutazione",stat4:"10 Anni",stat4l:"Sul Mercato",
+        hero_badge_float:"Protezione CE Livello 2",hero_badge_float2:"🚚 Spedizione Gratuita",
+        f1t:"Protezione Certificata",f1d:"Tutti i prodotti con certificazione CE.",
+        f2t:"Consegna Rapida",f2d:"Spedizione gratuita per acquisti superiori a R$299.",
+        f3t:"Cambio Facile",f3d:"30 giorni per cambio o reso senza problemi.",
+        f4t:"Rate",f4d:"Paga fino a 12 rate senza interessi.",
+        cat_label:"Esplora",cat_titulo:"Categorie",cat_desc:"Trova tutto ciò di cui hai bisogno per la tua prossima avventura.",
+        cat1:"Giacche",cat1n:"4 prodotti",cat2:"Caschi",cat2n:"2 prodotti",cat3:"Guanti",cat3n:"2 prodotti",cat4:"Pantaloni & Stivali",cat4n:"4 prodotti",
+        prod_label:"Catalogo",prod_titulo:"I Nostri Prodotti",prod_desc:"Attrezzature selezionate con i migliori materiali del mercato.",
+        filter_todos:"Tutti",filter_jaquetas:"Giacche",filter_capacetes:"Caschi",filter_luvas:"Guanti",filter_calcas:"Pantaloni",filter_botas:"Stivali",
+        badge_new:"Nuovo",badge_sale:"Offerta",badge_hot:"Hot",btn_cart:"🛒 Aggiungi al Carrello",
+        sale_titulo:"🔥 Offerta Lampo",sale_desc:"Fino al 30% di sconto su giacche e caschi selezionati!",sale_btn:"Approfitta Ora",
+        timer_h:"Ore",timer_m:"Minuti",timer_s:"Secondi",
+        test_label:"Testimonianze",test_titulo:"Cosa Dicono i Nostri Clienti",test_desc:"Oltre 5.000 motociclisti soddisfatti.",
+        test1:'"La giacca Night Rider è incredibile! Pelle di alta qualità e finitura impeccabile."',
+        test1n:"Ricardo Mendes",test1r:"Motociclista da 15 anni — SP",
+        test2:'"Ho comprato il casco Full Face Speed e sono rimasta impressionata. Consegna velocissima!"',
+        test2n:"Amanda Costa",test2r:"Motociclista — BH, MG",
+        test3:'"I guanti X11 Epic Pro sono i migliori che abbia mai usato. Grip perfetto e compatibili touchscreen!"',
+        test3n:"Felipe Rodrigues",test3r:"Pilota amatoriale — Curitiba, PR",
+        news_titulo:"Resta Aggiornato",news_desc:"Iscriviti e ricevi per primo promozioni esclusive, novità e consigli.",
+        news_placeholder:"La tua email migliore...",news_btn:"Voglio Ricevere",
+        foot_desc:"Specialisti in attrezzature per motociclisti dal 2015.",
+        foot_cat:"Categorie",foot_info:"Informazioni",foot_atend:"Assistenza",foot_sobre:"Chi Siamo",foot_troca:"Politica di Reso",foot_priv:"Privacy",foot_termos:"Termini di Utilizzo",foot_rastrear:"Traccia Ordine",foot_blog:"Blog Moto",
+        foot_copy:"© 2026 MotoGear Store. Tutti i diritti riservati.",
+        cart_titulo:"🛒 Il Mio Carrello",cart_vazio:"Il carrello è vuoto.",cart_ver:"Vedi Prodotti",cart_total:"Totale:",cart_finalizar:"Completa l'Acquisto",cart_continuar:"← Continua gli Acquisti",
+        modal_tamanho:"Seleziona la Taglia:",modal_add:"🛒 Aggiungi al Carrello",
+      },
+      ja: {
+        nav_inicio:"ホーム",nav_categorias:"カテゴリ",nav_produtos:"製品",nav_ofertas:"オファー",nav_contato:"お問い合わせ",nav_carrinho:"カート",
+        hero_badge:"🔥 新コレクション 2026",hero_titulo:"道を制するための装備",
+        hero_desc:"安全性とスタイルを真剣に考えるライダーのためのプレミアムウェアと装備。CE認定保護。",
+        hero_btn1:"コレクションを見る",hero_btn2:"オファーを見る",
+        stat1:"+5,000",stat1l:"顧客",stat2:"+200",stat2l:"製品",stat3:"4.9★",stat3l:"評価",stat4:"10年",stat4l:"の実績",
+        hero_badge_float:"CEレベル2保護",hero_badge_float2:"🚚 送料無料",
+        f1t:"認定保護",f1d:"全製品にCE認証取得済み。",f2t:"迅速配送",f2d:"R$299以上のご注文で送料無料。",
+        f3t:"簡単交換",f3d:"30日間の返品・交換保証。",f4t:"分割払い",f4d:"最大12回無利子分割払い対応。",
+        cat_label:"探索",cat_titulo:"カテゴリ",cat_desc:"次の冒険に必要なものをすべて見つけてください。",
+        cat1:"ジャケット",cat1n:"4製品",cat2:"ヘルメット",cat2n:"2製品",cat3:"グローブ",cat3n:"2製品",cat4:"パンツ＆ブーツ",cat4n:"4製品",
+        prod_label:"カタログ",prod_titulo:"製品一覧",prod_desc:"市場最高の素材と保護機能を持つ装備を厳選。",
+        filter_todos:"すべて",filter_jaquetas:"ジャケット",filter_capacetes:"ヘルメット",filter_luvas:"グローブ",filter_calcas:"パンツ",filter_botas:"ブーツ",
+        badge_new:"新着",badge_sale:"セール",badge_hot:"人気",btn_cart:"🛒 カートに追加",
+        sale_titulo:"🔥 フラッシュセール",sale_desc:"厳選ジャケット・ヘルメット最大30%OFF！期間限定！",sale_btn:"今すぐ購入",
+        timer_h:"時間",timer_m:"分",timer_s:"秒",
+        test_label:"レビュー",test_titulo:"お客様の声",test_desc:"5,000人以上の満足したライダー。",
+        test1:'"ナイトライダージャケットは素晴らしい！高品質なレザーと完璧な仕上がり。"',
+        test1n:"Ricardo Mendes",test1r:"15年のライダー — SP",
+        test2:'"フルフェイスヘルメットを購入しました。超高速配送で期待を超えた品質！"',
+        test2n:"Amanda Costa",test2r:"ライダー — BH, MG",
+        test3:'"X11エピックプログローブは最高！完璧なグリップとタッチスクリーン対応。"',
+        test3n:"Felipe Rodrigues",test3r:"アマチュアライダー — クリチバ",
+        news_titulo:"最新情報をお見逃しなく",news_desc:"登録して限定プロモーションや新着情報をいち早くお届け。",
+        news_placeholder:"メールアドレス...",news_btn:"登録する",
+        foot_desc:"2015年からバイク用品の専門店。",
+        foot_cat:"カテゴリ",foot_info:"情報",foot_atend:"サポート",foot_sobre:"会社概要",foot_troca:"返品ポリシー",foot_priv:"プライバシー",foot_termos:"利用規約",foot_rastrear:"注文追跡",foot_blog:"バイクブログ",
+        foot_copy:"© 2026 MotoGear Store. 全著作権所有。",
+        cart_titulo:"🛒 マイカート",cart_vazio:"カートは空です。",cart_ver:"製品を見る",cart_total:"合計:",cart_finalizar:"購入を完了する",cart_continuar:"← 買い物を続ける",
+        modal_tamanho:"サイズを選択:",modal_add:"🛒 カートに追加",
+      },
+      "zh-CN": {
+        nav_inicio:"首页",nav_categorias:"分类",nav_produtos:"产品",nav_ofertas:"优惠",nav_contato:"联系",nav_carrinho:"购物车",
+        hero_badge:"🔥 2026新系列",hero_titulo:"装备自己，驰骋公路",
+        hero_desc:"为认真对待安全与风格的摩托车骑手提供高端服装和装备。CE认证防护。",
+        hero_btn1:"查看系列",hero_btn2:"查看优惠",
+        stat1:"+5,000",stat1l:"客户",stat2:"+200",stat2l:"产品",stat3:"4.9★",stat3l:"评分",stat4:"10年",stat4l:"经验",
+        hero_badge_float:"CE二级防护认证",hero_badge_float2:"🚚 免费送货",
+        f1t:"认证防护",f1d:"所有产品均获得CE认证。",f2t:"快速配送",f2d:"购物满R$299免运费。",
+        f3t:"轻松退换",f3d:"30天无忧退换货。",f4t:"分期付款",f4d:"最多12期免息分期付款。",
+        cat_label:"探索",cat_titulo:"产品分类",cat_desc:"找到您下次冒险所需的一切。",
+        cat1:"夹克",cat1n:"4件产品",cat2:"头盔",cat2n:"2件产品",cat3:"手套",cat3n:"2件产品",cat4:"裤子和靴子",cat4n:"4件产品",
+        prod_label:"目录",prod_titulo:"我们的产品",prod_desc:"精选市场上最佳材料和防护装备。",
+        filter_todos:"全部",filter_jaquetas:"夹克",filter_capacetes:"头盔",filter_luvas:"手套",filter_calcas:"裤子",filter_botas:"靴子",
+        badge_new:"新品",badge_sale:"特卖",badge_hot:"热门",btn_cart:"🛒 加入购物车",
+        sale_titulo:"🔥 限时特卖",sale_desc:"精选夹克和头盔最高享30%折扣！限时优惠！",sale_btn:"立即购买",
+        timer_h:"小时",timer_m:"分钟",timer_s:"秒",
+        test_label:"评价",test_titulo:"客户怎么说",test_desc:"超过5,000名满意的摩托车骑手。",
+        test1:'"夜骑者夹克太棒了！顶级皮革，CE防护，做工完美。骑了10,000公里还像新的！"',
+        test1n:"Ricardo Mendes",test1r:"15年骑手 — SP",
+        test2:'"买了全脸速度头盔，印象深刻。发货超快，产品超出预期！"',
+        test2n:"Amanda Costa",test2r:"骑手 — BH, MG",
+        test3:'"X11 Epic Pro手套是我用过最好的。抓握完美，保护出色，还支持触摸屏！"',
+        test3n:"Felipe Rodrigues",test3r:"业余骑手 — 库里提巴",
+        news_titulo:"保持最新资讯",news_desc:"注册并第一时间获取独家促销、新品和技巧。",
+        news_placeholder:"您的最佳邮箱...",news_btn:"我要接收",
+        foot_desc:"摩托车装备专家，自2015年起提供品质、安全和风格。",
+        foot_cat:"分类",foot_info:"信息",foot_atend:"客服",foot_sobre:"关于我们",foot_troca:"退换政策",foot_priv:"隐私政策",foot_termos:"使用条款",foot_rastrear:"追踪订单",foot_blog:"摩托博客",
+        foot_copy:"© 2026 MotoGear Store. 版权所有。",
+        cart_titulo:"🛒 我的购物车",cart_vazio:"您的购物车是空的。",cart_ver:"查看产品",cart_total:"总计:",cart_finalizar:"完成购买",cart_continuar:"← 继续购物",
+        modal_tamanho:"选择尺寸:",modal_add:"🛒 加入购物车",
+      }
+    };
+
+    let currentLang = "pt";
+
+    function changeLanguage(lang) {
+      const t = translations[lang] || translations["pt"];
+      currentLang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key] !== undefined) {
+          if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+            el.placeholder = t[key];
+          } else {
+            el.innerText = t[key];
+          }
+        }
+      });
+      localStorage.setItem("lang", lang);
+    }
+
+    document.querySelectorAll(".lang-option").forEach(btn => {
+      btn.addEventListener("click", function() {
+        const lang = this.getAttribute("data-lang");
+        changeLanguage(lang);
+        document.querySelectorAll(".lang-option").forEach(b => b.classList.remove("active"));
+        this.classList.add("active");
+        const parts = this.innerText.trim().split(" ");
+        const flag = parts[0];
+        const label = this.getAttribute("data-label") || lang.toUpperCase();
+        const flagEl = document.getElementById("currentFlag");
+        const labelEl = document.getElementById("currentLangLabel");
+        if (flagEl) flagEl.textContent = flag;
+        if (labelEl) labelEl.textContent = label;
+        document.getElementById("translatorWrap").classList.remove("open");
+      });
+    });
+
+    /* ========== DARK MODE ========== */
+    const html = document.documentElement;
+    const saved = localStorage.getItem("mg-theme");
+    if (saved) html.setAttribute("data-theme", saved);
+    else if (window.matchMedia("(prefers-color-scheme: dark)").matches) html.setAttribute("data-theme","dark");
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("mg-theme", next);
+    });
+
+    /* ========== TRANSLATOR DROPDOWN ========== */
+    document.getElementById("translatorBtn").addEventListener("click", e => {
+      e.stopPropagation();
+      document.getElementById("translatorWrap").classList.toggle("open");
+    });
+    document.addEventListener("click", e => {
+      if (!document.getElementById("translatorWrap").contains(e.target))
+        document.getElementById("translatorWrap").classList.remove("open");
+    });
+
+    /* ========== PRODUCTS ========== */
+    const products = [
+      {id:1,name:"Jaqueta Night Rider",category:"Jaquetas",price:"R$ 689,90",oldPrice:"R$ 899,90",discount:"23%",badge:"sale",rating:"4.9",reviews:"128",img:"https://gabriel04012009.github.io/empreendorismo/images/jaqueta2.webp"},
+      {id:2,name:"Jaqueta Urban Moto",category:"Jaquetas",price:"R$ 549,90",oldPrice:"",discount:"",badge:"new",rating:"4.7",reviews:"84",img:"https://gabriel04012009.github.io/empreendorismo/images/jaqueta3.jpg"},
+      {id:3,name:"Capacete Full Face Speed",category:"Capacetes",price:"R$ 459,90",oldPrice:"R$ 599,90",discount:"23%",badge:"sale",rating:"4.8",reviews:"205",img:"https://gabriel04012009.github.io/empreendorismo/images/capacete2.jpg"},
+      {id:4,name:"Luvas X11 Epic Pro",category:"Luvas",price:"R$ 189,90",oldPrice:"",discount:"",badge:"hot",rating:"4.9",reviews:"312",img:"https://gabriel04012009.github.io/empreendorismo/images/luva1.jpg"},
+      {id:5,name:"Calça Moto Tech",category:"Calças",price:"R$ 379,90",oldPrice:"R$ 459,90",discount:"17%",badge:"sale",rating:"4.6",reviews:"67",img:"https://gabriel04012009.github.io/empreendorismo/images/calca2.jpg"},
+      {id:6,name:"Bota Adventure Pro",category:"Botas",price:"R$ 429,90",oldPrice:"",discount:"",badge:"new",rating:"4.8",reviews:"93",img:"https://gabriel04012009.github.io/empreendorismo/images/jaqueta3.jpg"},
+      {id:7,name:"Jaqueta Racing CE2",category:"Jaquetas",price:"R$ 799,90",oldPrice:"R$ 999,90",discount:"20%",badge:"sale",rating:"5.0",reviews:"47",img:"https://gabriel04012009.github.io/empreendorismo/images/jaqueta2.webp"},
+      {id:8,name:"Capacete Aberto Clássico",category:"Capacetes",price:"R$ 329,90",oldPrice:"",discount:"",badge:"",rating:"4.5",reviews:"156",img:"https://gabriel04012009.github.io/empreendorismo/images/capacete2.jpg"},
+    ];
+    let cart=[], currentProduct=null;
+
+    function renderProducts(filter="Todos") {
+      const t = translations[currentLang] || translations["pt"];
+      const list = filter==="Todos" ? products : products.filter(p=>p.category===filter);
+      document.getElementById("productsGrid").innerHTML = list.map(p=>`
+        <div class="product-card">
+          <div class="product-img-wrap" onclick="openProductModal(${p.id})" style="cursor:pointer;">
+            <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/400x400/222/fff?text=${encodeURIComponent(p.name)}'"/>
+            ${p.badge?`<span class="product-badge badge-${p.badge}">${p.badge==="new"?t.badge_new:p.badge==="sale"?t.badge_sale:t.badge_hot}</span>`:""}
+          </div>
+          <div class="product-info">
+            <div class="product-category">${p.category}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">${p.rating} (${p.reviews})</span></div>
+            <div class="product-price">
+              <span class="price-current">${p.price}</span>
+              ${p.oldPrice?`<span class="price-old">${p.oldPrice}</span>`:""}
+              ${p.discount?`<span class="price-discount">-${p.discount}</span>`:""}
+            </div>
+            <button class="btn-add-cart" onclick="addToCart(${p.id})">${t.btn_cart}</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function filterProducts(cat) {
+      document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b.getAttribute("data-i18n")===(cat==="Todos"?"filter_todos":cat==="Jaquetas"?"filter_jaquetas":cat==="Capacetes"?"filter_capacetes":cat==="Luvas"?"filter_luvas":cat==="Calças"?"filter_calcas":"filter_botas")));
+      renderProducts(cat);
+      if(cat!=="Todos") document.getElementById("produtos").scrollIntoView({behavior:"smooth"});
+    }
+
+    document.addEventListener("click",e=>{
+      if(e.target.classList.contains("size-btn")){
+        document.querySelectorAll(".size-btn").forEach(b=>b.classList.remove("active"));
+        e.target.classList.add("active");
+      }
+    });
+
+    function openProductModal(id) {
+      const p=products.find(x=>x.id===id); if(!p) return;
+      currentProduct=p;
+      document.getElementById("modalImg").src=p.img;
+      document.getElementById("modalImg").alt=p.name;
+      document.getElementById("modalCategory").textContent=p.category;
+      document.getElementById("modalName").textContent=p.name;
+      document.getElementById("modalPrice").textContent=p.price;
+      document.getElementById("modalOldPrice").textContent=p.oldPrice||"";
+      document.getElementById("productOverlay").classList.add("open");
+    }
+    document.getElementById("btnCloseModal").onclick=()=>document.getElementById("productOverlay").classList.remove("open");
+    document.getElementById("productOverlay").addEventListener("click",e=>{if(e.target===document.getElementById("productOverlay"))document.getElementById("productOverlay").classList.remove("open");});
+    document.getElementById("modalAddCart").onclick=()=>{if(currentProduct){addToCart(currentProduct.id);document.getElementById("productOverlay").classList.remove("open");}};
+
+    function addToCart(id) {
+      const p=products.find(x=>x.id===id); if(!p) return;
+      const ex=cart.find(c=>c.id===id);
+      if(ex) ex.qty++; else cart.push({...p,qty:1});
+      updateCart(); openCart();
+    }
+    function removeFromCart(id){cart=cart.filter(c=>c.id!==id);updateCart();}
+
+    function updateCart() {
+      const t = translations[currentLang] || translations["pt"];
+      document.getElementById("cartCount").textContent=cart.reduce((a,c)=>a+c.qty,0);
+      const body=document.getElementById("cartBody"), footer=document.getElementById("cartFooter");
+      if(!cart.length){
+        body.innerHTML=`<div class="cart-empty"><div class="cart-icon">🛒</div><p>${t.cart_vazio}</p><a href="#produtos" class="btn-primary" onclick="closeCart()">${t.cart_ver}</a></div>`;
+        footer.style.display="none";
+      } else {
+        body.innerHTML=`<div class="cart-items">${cart.map(c=>`<div class="cart-item"><img class="cart-item-img" src="${c.img}" alt="${c.name}" onerror="this.src='https://placehold.co/70x70/222/fff?text=IMG'"/><div class="cart-item-info"><div class="cart-item-name">${c.name}${c.qty>1?` (x${c.qty})`:""}</div><div class="cart-item-price">${c.price}</div><button class="cart-item-remove" onclick="removeFromCart(${c.id})">Remover</button></div></div>`).join("")}</div>`;
+        footer.style.display="block";
+      }
+    }
+
+    function openCart(){document.getElementById("cartOverlay").classList.add("open");}
+    function closeCart(){document.getElementById("cartOverlay").classList.remove("open");}
+    document.getElementById("btnOpenCart").onclick=openCart;
+    document.getElementById("btnCloseCart").onclick=closeCart;
+    document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target===document.getElementById("cartOverlay"))closeCart();});
+
+    /* ========== TIMER ========== */
+    let th=23,tm=59,ts=59;
+    setInterval(()=>{
+      ts--;if(ts<0){ts=59;tm--;}if(tm<0){tm=59;th--;}if(th<0){th=23;tm=59;ts=59;}
+      document.getElementById("timerH").textContent=String(th).padStart(2,"0");
+      document.getElementById("timerM").textContent=String(tm).padStart(2,"0");
+      document.getElementById("timerS").textContent=String(ts).padStart(2,"0");
+    },1000);
+
+    window.addEventListener("scroll",()=>document.getElementById("backTop").classList.toggle("visible",window.scrollY>400));
+    document.getElementById("mobileMenuBtn").onclick=()=>document.getElementById("mobileNav").classList.toggle("open");
+    function closeMobileNav(){document.getElementById("mobileNav").classList.remove("open");}
+
+    /* ========== INIT ========== */
+    const savedLang = localStorage.getItem("lang") || "pt";
+    changeLanguage(savedLang);
+    const activeBtn = document.querySelector(`.lang-option[data-lang="${savedLang}"]`);
+    if (activeBtn) {
+      activeBtn.classList.add("active");
+      const parts = activeBtn.innerText.trim().split(" ");
+      document.getElementById("currentFlag").textContent = parts[0];
+      document.getElementById("currentLangLabel").textContent = activeBtn.getAttribute("data-label");
+    }
+    renderProducts();
+  </script>
+</body>
+</html>
